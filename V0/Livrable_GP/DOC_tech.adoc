@@ -1,0 +1,27 @@
+# Documentation technique : Application de gestion de compte DailyBank
+
+## Table des matières
+1. Introduction
+2. Aperçu du projet
+3. Technologies utilisées
+4. Architecture du système
+5. Fonctionnalités
+6. Guide de lancement
+7. Considérations de sécurité
+8. Conclusion
+
+## 1. Introduction
+
+## 2. Aperçu du projet
+
+## 3. Technologies utilisées
+
+## 4. Architecture du système
+
+## 5. Fonctionnalités
+
+## 6. Guide de lancement
+
+## 7. Considérations de sécurité
+
+## 8. Conclusion

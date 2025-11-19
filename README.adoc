@@ -1,0 +1,74 @@
+== Attention ! Afin que l'ensemble des documents soient lisibles, il est préférable d'avoir GitHub en mode/thème clair.
+
+==== Présentation de l'équipe et rôles respectifs
+
+* *Raphaël LAMOTHE* : Etudiant 1 | Développeur
+* *Mete YALCIN* : Etudiant 2 | Chef de projet & Développeur
+* *Aidan CRISTINI* : Etudiant 3 | Développeur
+* *Nicolas HO* : Etudiant 4 | Développeur
+
+
+==== Répartition des tâches et état d'avancement
+[options="header,footer"]
+|=======================
+|Version|Rôle     |Use case   |Cas...                 |   Etudiant 1 | Etudiant 2  |   Etudiant 3 | Etudiant 4
+|1    |Chef d’Agence    |CRUD employé  | C | | | | F
+|1    |Chef d’Agence    |CRUD employé  | R | | | | F
+|1    |Chef d’Agence |CRUD employé  | U | | | | F
+|1    |Chef d’Agence   |CRUD employé  | D | | | | F
+|1    |Guichetier     | Compte | Créer | F | | | 
+|1    |Guichetier     | Compte | Créditer/Débiter | | | F | 
+|1    |Guichetier     | Compte | Effectuer un virement| | F | | 
+|1    |Guichetier     | Compte | Clôturer | F | | | 
+|2    |Chef d’Agence     | Compte | Débit exceptionnel | | | F| 
+|2    |Chef d’Agence     | Emprunt | Simuler emprunt | | F | F | 
+|2    |Chef d’Agence     | Emprunt | Simuler assurance |  | F | F | 
+|2    |Guichetier     | Compte | Relevé PDF | F | | | 
+|2    |Guichetier     | CRUD Prélèvement | C | | | | F
+|2    |Guichetier     | CRUD Prélèvement | R | | | | F
+|2    |Guichetier     | CRUD Prélèvement | U | | | | F
+|2    |Guichetier     | CRUD Prélèvement | D | | | | F
+|2    |Batch     | Prélèvements automatiques | | AF | | | 
+|2    |Batch     | Reléves mensuels | | F | | | 
+
+|=======================
+
+*	*F* pour fonctionnel,
+*	*D* pour encore en Développement ou
+*	*AF* pour A Faire/développer
+
+==== Livrables
+
+[cols="1,2,2,5",options=header]
+|===
+| Date    | Nom         |  Lien                             | Retour
+| Sem.18  | CDC V1      |      https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/CDC_V1.adoc[CDC V1]                             |Manque page de garde, possible d'avoir lien hypertexte sur sommaire ? Introduction & contexte trop généraliste, ciblez la pbmatique de votre client par rapport à sa configuration (rénovation d'une application, transformation digitale pour XXX agences ...), et ses objectifs. La notion d'utilisateur primaire / secondaire est dangereuse (on peut se passer de l'un d'entre eux ?). Analyse de l'existant OK, mais le digramme de classe est un livrable technique qui ne correspond pas à l'attente d'un CDC. On attend un diagramme de cas d'utilisation. Reprendre les cours de CDC. Ajotuer les dates cibles des livrables.           
+|         |Gantt V1 Prévu|           https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/OLD_GANTT_chart_v1_SAE_S2_01.pdf[Gantt V1]                      |GANTT à reprendre globalement car manque la durée, l'allocation pour les aticités V1, la erprésentation graphique. Faites un zoom sur les activités de la V1 en découpant par brique fonctionnelle (dev / documentation / tests ...) pour être sur de ne rien oublier pour la semaine prochaine lorsque vous attaquerez le dev.
+| 07/05  | CdC V2final|       https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/CDC_V2.adoc[CDC V2]      https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/GanttV2.pdf[GANTT V2]                     |Manque date précise de livraison du document, le nom du client, le nom de l’application.
+La problématique est “diluée” dans le contenu, et les objectifs aussi. Le contexte économique est trop légèrement abordé.
+l’UML des UC n’est pas celui de l’existant, mais de la version finale V2. On attendait un split des UC par version de l’application, et notamment l’existant. Les règles gestion sont bien identifiées. Mais il manque les UML des UC de chaque version. Il manque quelques contraintes (juridique …). 10/20
+  
+|         | Doc. Tec. V0 |    https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V0/Livrable_GP/DOC_tech.adoc[Doc. Tech. V0]   |    
+|         | Doc User V0  |    https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V0/Livrable_GP/DOC_user.adoc[Doc. Util. V0]   | Il s'agit d'une doc utilisateur, l'analyse des besoins et de l'existant ne doivent pas être présent dans le document (c'est plutot du CDC). Il manque en revanche la partie prérequis / installatiion / lancement et connexion à l'application. Assurez vous de bien structurer le document comme demandé pour les futures versions. Reprenez également ol'en tete du document (page de garde)
+|         | Recette V0  | https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V0/Livrable_GP/CDR_V0.adoc[Recette V0]                   | 
+| 31/05   | Gantt V1  réalisé    |    https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/GANTT_V1.pdf[Gantt V1 réalisé]  | sur plusieurs pages, très compliqué à lire
+|         | Doc. Util. V1 |    https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/DOC_user_V1.adoc[Doc. Util. V1]     |   reprenez l’en tete (nom du client / application ?), elle doit être homogène avec les autres documents. Il manqque la mention du developpeur qui a developpé la fonction pour chacun des paragraphes. essayer d’enrichir vos exemples de données. et continuer à indiquer les cas spécifique où il peut y avoir une erreur.
+GPO: La repartition des taches dans le readme est incomplète. La 1ere vue du projet n’est pas en mode kanban, il faut aller la chercher dans le 2eme onglet. il manque pas mal d’info dans les issues (label, assignee, priorisation must /Should etc …), a reprendre. Mettez des commentaires de vos commits qui soient utiles à vos collègues… mais ils sont réguliers
+      
+|         | Doc. Tec. V1 |        https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/DOC_tech_V1.adoc[Doc. Tech. V1]        |     
+|         | Code V1    |   https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/tree/main/V1/Livrable_DEV/SourceCode/DailyBank_V0[Code V1]                  | 
+|         | Recette V1 |     https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/CDR_V1.adoc[Recette v1]                 | 
+|         | Gantt V2 prévu |  https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/assets/GANTT_V2.pdf[Gantt V2 prévu]    | sur plusieurs pages, très compliqué à lire
+| 07/06   | Gantt V2  réalisé |   https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V1/Livrable_GP/assets/GANTT_V2.pdf[Gantt V2 réalisé]    | 
+|         | Doc. Util. V2 | https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/DOC_user_V2.adoc[Doc. Util. V2] |         
+|         | Doc. Tec. V2 | https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/DOC_tech_V2.adoc[Doc. Tech. V2] |     
+|         | Code V2    |  https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/tree/main/V2/Livrable_DEV/SourceCode/DailyBank_V2[Code V2]  | 
+|         | Recette V2 | https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/CDR_V2.adoc[Recette V2]  | 
+|         | `jar` projet |   https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_DEV/SourceCode/DailyBank_V2/target/DailyBank-1.0-shaded.jar[JAR (à télécharger)] | 
+| 14/06   | Gantt V2  réalisé    |  https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/GANTT_V2.pdf[Gantt V2 réalisé]     | Au 15/06, il ya des issues toujours en todo qui auraient du être cloturé le 14/06. Il manque les milestones et d’autres tagging parfois. Le board n’est pas à jour. Effort pour le GANTT sur une seule page, mais reste difficilement lisible. 11,5/20 
+|         | Doc. Util. V2 |   https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/DOC_user_V2.adoc[Doc. Util. V2]      |Manque présentation des utilisateurs. Commentaires des fonctions un peu léger. Les jeux de données ne sont pas assez complet, comme la gestion des erreurs. 14,5/20.         
+|         | Doc. Tec. V2 |    https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/DOC_tech_V2.adoc[Doc. Tech. V2]            |     
+|         | Code V2    |                https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/tree/main/V2/Livrable_DEV/SourceCode/DailyBank_V2[Code V2]     | 
+|         | Recette V2 |         https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_GP/CDR_V2.adoc[Recette V2]             | 
+|         | `jar` projet |  https://github.com/IUT-Blagnac/sae2-01-devapp-2024-sae-1a2/blob/main/V2/Livrable_DEV/SourceCode/DailyBank_V2/target/DailyBank-1.0-shaded.jar[jar projet (shaded)]  | 
+|===

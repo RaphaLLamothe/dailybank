@@ -1,0 +1,291 @@
+= DailyBank v2
+
+:toc: macro
+:icons: font
+
+image::assets/PageGardeDocUtilisateur.PNG[]
+
+== Table des Matières
+
+* <<Présentation du Projet>>
+** <<Introduction et Contexte>>
+** <<Objectifs>>
+* <<Prérequis>>
+* <<Installation>>
+* <<Lancement>>
+* <<Documentation de la version V1>>
+** <<Guichetier>>
+*** <<Modifier informations client>>
+*** <<Créer un nouveau client>>
+*** <<Consulter un compte>>
+*** <<Débiter un compte>>
+*** <<Créditer un compte>>
+*** <<Créer un compte>>
+*** <<Effectuer un virement de compte à compte>>
+*** <<Clôturer un compte>>
+** <<Chef d'agence>>
+*** <<Rendre inactif un client>>
+*** <<Gérer les employés (guichetiers et chefs d'agence)>>
+
+
+
+
+== Présentation du Projet
+
+
+
+=== Introduction et Contexte
+
+Avec le développement fulgurant des technologies, de nombreux secteurs sont impactés et contraints d'évoluer, y compris le secteur bancaire. Celui-ci connaît une transformation avec la numérisation financière menée par les banques privées, poussant ainsi les banques publiques à adopter des applications mobiles pour offrir une expérience utilisateur ergonomique et aisée.
+
+Ainsi, nous pouvons nous interroger sur l'avenir des banques de détail en Europe.
+
+La banque DailyBank nous a sollicités pour le redéveloppement d'une application de gestion des comptes clients, utilisant des technologies spécifiques à leurs besoins et contraintes, telles que Java et Oracle, afin d'améliorer l'efficacité au sein de leur structure de travail et de remplacer leurs outils devenant progressivement obsolètes. Ce projet vise à restructurer leurs services bancaires pour accroître les performances de l'entreprise et réduire les failles de sécurité ou les cas de panne et à être déployé dans les 100 agences composant leur réseau. L'impact visé pour cette transformation doit permettre à DailyBank de s'aligner aux standards actuels, de le rendre plus compétitif et de mieux satisfaire les besoins utilisateurs.
+
+
+
+
+=== Objectifs
+
+Les objectifs de ce projet sont de réaliser une application moderne qui est fonctionnelle et qualitative afin de permettre aux utilisateurs d'avoir une bonne expérience utilisateur grâce à une interface plus intuitive et sécurisée, autant sur l'aspect fonctionnel que sur l'aspect pratique. Les utilisateurs, ici les guichetiers et chefs d'agence, doivent avoir les fonctionnalités requises par la requête de notre client DailyBank tout en pouvant utiliser facilement et convenablement ces fonctionnalités. Il faut donc réaliser un nouveau logiciel complet et efficace pour DailyBank afin de parfaire le travail de l'entreprise. 
+Parmi les fonctionnalités souhaitées dans l'application, on y trouve la possibilité de créditer et de débiter un compte à travers un virement entre deux comptes différents qui sont reliés au réseau ou par un/une membre de l'agence qui se présente comme guichetier.
+
+
+
+=== Prérequis
+
+Afin d'utiliser l'application que nous développons, les clients devront posséder le fichier "DailyBank-1.0-shaded.jar" ainsi que l'ensemble des ressources nécessaires au bon fonctionnement de l'application. Nous fournirons l'ensemble de ces documents dans un dossier "Rendu_final_V1.zip" qu'il sera possible de télécharger dans le dossier de notre V1. 
+
+De plus, il vous faudra posséder un Java Development Kit, aussi appelé JDK. Pour installer celui nécessaire au bon fonctionnement de notre application, voici le lien nécessaire : https://www.oracle.com/fr/java/technologies/downloads/#java17
+
+
+
+=== Installation
+
+Afin d'installer notre application, vous devrez installer le fichier "Rendu_final_V1.zip" sur votre ordinateur. Dès lors, vous devrez extraire les fichiers à l'aide de la suite d'action suivante :
+
+* Clic droit -> (7-Zip ->) Extraire les fichiers...
+
+Et vous n'avez plus qu'à choisir où vous voudrez conserver votre application. 
+
+
+
+=== Lancement
+
+Pour utiliser l'application Java, il faudra lancer le fichier "DailyBank-1.0-shaded.jar" installé auparavant. Cela peut être effectué de deux manières :
+
+* Par l'intermédiaire de l'explorateur de fichiers
+* Par l'intermédiaire de l'invite de commandes, en vous déplaçant dans le répertoire contenant votre fichier ".jar" et en exécutant la commande suivante : java -jar DailyBank-1.0-shaded.jar
+
+Pour se déplacer dans le répertoire que vous souhaitez utiliser à l'aide d'une invite de commandes, nous vous invitons à vous renseigner sur Internet si vous ne vous y connaissez vraiment pas. 
+Autrement, voici les commandes nécessaires pour vous déplacer :
+
+* *ls* et *cd* sur Linux
+* *dir* et *cd* sur Windows
+
+
+
+
+== Documentation de la version V1
+
+
+
+=== Guichetier
+
+
+
+==== Modifier informations client
+
+image::assets/modifierC.png[]
+
+Il s'agit d'une méthode appartenant à la version précédente de l'application de l'entreprise DailyBank.
+
+
+
+==== Créer un nouveau client
+
+image::assets/creerC.png[]
+
+Il s'agit d'une méthode appartenant à la version précédente de l'application de l'entreprise DailyBank.
+
+
+
+==== Consulter un compte
+
+Voici les étapes à suivre pour pouvoir consulter un ou plusieurs compte(s)
+
+image::assets/base.png[]
+
+image::assets/gestion_cli.png[]
+
+image::assets/gest_clis.png[]
+
+image::assets/comptes.png[]
+
+image::assets/op.png[]
+
+
+
+==== Connexion
+Vous devez d'abord lancer l'application et vous serez accueilli par la page de connexion comme montré ci-dessous.
+
+image::assets/loginPage.png[]
+
+
+Vous devez ensuite cliquer sur le bouton "Connexion" qui lancera une fenêtre dans laquelle vous pourrez insérer vos informations de connexion comme indiqué ci-dessous puis cliquer sur "Valider".
+
+image::assets/loginMete.png[]
+
+==== Débiter un compte
+
+Pour débiter un compte, il faut d'abord accéder à la fenêtre de consultation de comptes (voir <<Consulter un compte>>).
+
+Ensuite, suivre les étapes suivantes : 
+
+- Choisissez "débit"
+
+image::assets/debit1.png[]
+
+- Sélectionnez votre mode de débit
+
+image::assets/debit2.png[]
+
+- Entrez la valeur de votre débit, puis validez ou annulez votre débit
+
+image::assets/debit3.png[]
+
+- Faites attention à ne pas dépasser le plafond, sinon une erreur apparaîtra
+
+image::assets/debit4.png[]
+
+==== Créditer un compte 
+
+Pour créditer un compte, il faut d'abord accéder à la fenêtre de consultation de comptes (voir <<Consulter un compte>>).
+
+Ensuite, suivre les étapes suivantes : 
+
+- Choisissez "crédit"
+
+image::assets/credi1.png[]
+
+- Sélectionnez votre mode de crédit
+
+image::assets/credi2.png[]
+
+- Entrez la valeur de votre crédit, puis validez ou annulez votre crédit
+
+image::assets/credi3.png[]
+
+image::assets/credi4.png[]
+
+==== Créer un compte
+
+Afin de créer un compte, vous devrez effectuer les étapes suivantes :
+
+- Tout d'abord, vous devrez vous connecter à votre compte en tant que guichetier ou chef d'agence. 
+- A la suite de cela, vous devrez vous rendre sur la page des clients. Pour ce faire, vous devrez cliquer sur l'onglet "Gestion", puis cliquer sur le bouton nommé "Clients", comme vous l'indique les images ci-dessous :
+
+image::assets/Fenetre_principale.png[]
+
+image::assets/base.png[]
+
+- Vous allez arriver sur une page de gestion de clients. Sur cette même page, veuillez trouver le client auquel vous allez ajouter un compte. Sélectionnez-le, puis cliquez sur le bouton "Comptes client", comme le montre l'image ci-dessous :
+
+image::assets/step2V.png[]
+
+- Dès lors, lorsque vous voudrez créer un compte, il vous suffira d'appuyer sur le bouton "Nouveau Compte" en bas à droite de votre page, comme vous pouvez le voir sur l'image ci-dessous :
+
+image::assets/step3V.png[]
+
+- Une page s'affichera afin que vous puissiez entrer les données du nouveau compte du client. Remplissez l'entièreté des champs selon les conditions du compte, puis cliquez sur le bouton "Ajouter", et le nouveau compte de votre client sera créé. Voici la page qui devrait s'afficher :
+
+image::assets/CréationCompteClient.png[]
+
+==== Effectuer un virement de compte à compte
+
+===== Pour faire un virement, vous devez d'abord être dans l'interface du compte à partir duquel vous allez faire le virement. C’est la même interface que si vous deviez effectuer un crédit ou un débit.
+
+- Donc pour le faire, une fois connecté, vous serez accueilli par la "Fenêtre principale", vous devrez cliquer sur le bouton de menu appelé "Gestion", puis cliquer sur le bouton appelé "Employé".
+
+image::assets/step1V.png[]
+
+- Vous serez accueilli avec la fenêtre ci-dessous. Sélectionnez le client pour lequel vous souhaitez accéder aux comptes et cliquez sur le bouton à côté nommé "Comptes client".
+
+image::assets/step2V.png[]
+
+- Vous devez ensuite sélectionner le compte sur lequel vous souhaitez effectuer les virements, une fois que le compte est sélectionné, veuillez cliquer sur le bouton "Voir les opérations".
+
+image::assets/step3V.png[]
+
+- Après cela, l’historique de toutes les transactions de ce compte s’affichera. Veuillez ensuite procéder en cliquant sur le bouton "Faire un virement" qui se trouve dans le menu à droite.
+
+image::assets/compte81AvantVirement.png[]
+
+- Vous serez alors accueilli par une fenêtre dans laquelle vous devrez écrire le montant que vous souhaitez envoyer et juste en dessous vous devrez saisir l'ID du compte sur lequel vous souhaitez effectuer le virement.
+
+image::assets/compte81DurantVirement.png[]
+
+- Après cela, le virement sera terminé. Vous pouvez vous assurer que le virement s'est fait correctement en vérifiant l'historique des transactions du compte source et du compte cible.
+
+image::assets/compte81ApresVirement.png[]
+
+image::assets/compte82ApresVirement.png[]
+
+==== Clôturer un compte
+
+Afin de clôturer un compte, vous devrez effectuer les étapes suivantes :
+
+- Tout d'abord, vous devrez vous connecter à votre compte en tant que guichetier ou chef d'agence. 
+- A la suite de cela, vous devrez vous rendre sur la page des clients. Pour ce faire, vous devrez cliquer sur l'onglet "Gestion", puis cliquer sur le bouton nommé "Clients", comme vous l'indique les images ci-dessous :
+
+image::assets/Fenetre_principale.png[]
+
+image::assets/base.png[]
+
+- Vous allez arriver sur une page de gestion de clients. Sur cette même page, veuillez trouver le client auquel vous allez ajouter un compte. Sélectionnez-le, puis cliquez sur le bouton "Comptes client", comme le montre l'image ci-dessous :
+
+image::assets/step2V.png[]
+
+- Dès lors, lorsque vous voudrez clotûrer un compte, il vous suffira d'appuyer sur le bouton "Supprimer compte" en bas à droite de votre page, comme vous pouvez le voir sur l'image ci-dessous :
+
+ATTENTION !  Effectivement, à l'heure actuelle, le bouton "Supprimer compte" sert bien à cloûrer un compte. Il sera renommé pour la V2.
+
+image::assets/step3V.png[]
+
+
+
+=== Chef d'agence
+
+
+
+==== Rendre inactif un client
+
+image::assets/inacG.png[]
+
+Il s'agit d'une méthode appartenant à la version précédente de l'application de l'entreprise DailyBank. Vous n'avez donc qu'à modifier un client et à le rendre inactif via son statut.
+
+
+
+==== Gérer les employés (guichetiers et chefs d'agence)
+
+===== Étape 1 - Ouvrir la fenêtre de gestion des employés
+image::assets/Fenetre_principale.png[]
+Tout d'abord, vous cliquez sur l'onglet Gestion puis sur "Employés".
+
+L'onglet ne sera pas disponible si vous n'êtes pas chef d'agence.
+
+===== Étape 2 - Utiliser la fenêtre de gestion
+image::assets/Gestion_employes.png[]
+Ensuite, vous arrivé sur cette page avec une liste d'employés qui est normalement vierge, vous allez retrouver plusieurs boutons servant à différentes actions. Parmi ces boutons, on trouve :
+
+Le bouton *"Rechercher"* qui vous permettra de rechercher les employés avec ou sans critères de filtrage (dans les champs nom, prénom et numéro employé de la personne recherchée) travaillant dans votre agence *(READ)*.
+
+image::assets/Modification_employes.png[]
+Le bouton *"Modifier employé"* ouvrira une fenêtre vous permettant de modifier les informations d'un employé, sauf son idAgence et idEmploye *(UPDATE)*.
+
+Le bouton *"Désactiver employé"* supprimera simplement l'employé de la liste, et donc aussi de la base de données *(DELETE)*.
+ATTENTION, l'action est irréversible !
+
+Le bouton *"Nouveau employé"* ouvrira une fenêtre vous permettant d'ajouter un nouveau employé en insérant les informations qui vont permettre de reconnaître la personne et de lui donner ses identifiants ainsi que lui attribuer son rôle pour qu'il puisse se connecter à l'application et travailler *(CREATE)*.
+
+Le bouton *"Retour gestion Agence"* vous permettra de retourner à la fenêtre principale.

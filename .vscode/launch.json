@@ -1,0 +1,56 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "DailyBankBatch",
+            "request": "launch",
+            "mainClass": "application.batch.DailyBankBatch",
+            "projectName": "DailyBank"
+        },
+        {
+            "type": "java",
+            "name": "GestionPDF",
+            "request": "launch",
+            "mainClass": "application.control.GestionPDF",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "GestionPDF",
+            "request": "launch",
+            "mainClass": "application.control.GestionPDF",
+            "projectName": "DailyBank"
+        },
+        {
+            "type": "java",
+            "name": "DailyBankAppV2",
+            "request": "launch",
+            "mainClass": "application.DailyBankAppV2",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "DailyBankApp",
+            "request": "launch",
+            "mainClass": "application.DailyBankApp",
+            "projectName": ""
+        },
+        {
+            "type": "java",
+            "name": "Current File",
+            "request": "launch",
+            "mainClass": "${file}"
+        },
+        {
+            "type": "java",
+            "name": "DailyBankApp",
+            "request": "launch",
+            "mainClass": "application.DailyBankApp",
+            "projectName": "DailyBank"
+        }
+    ]
+}

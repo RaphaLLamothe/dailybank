@@ -1,0 +1,186 @@
+= DailyBank v2
+
+:toc: macro
+:icons: font
+
+== Table des Matières
+
+* <<Présentation du Projet>>
+** <<Introduction et Contexte>>
+** <<Objectifs>>
+* <<Identification des cas d'utilisation>>
+** <<Documentation des fonctionnalités de l'Existant>>
+** <<Documentation des fonctionnalités à developper>>
+* <<Documentation de la version V0>>
+** <<Guichetier>>
+*** <<Modifier informations client >>
+*** <<Créer un nouveau client>>
+*** <<Consulter un compte>>
+*** <<Débiter un compte (BD)>>
+** <<Chef d'agence>>
+*** <<<Rendre inactif un client>>>
+* <<Conclusion>>
+
+
+[[Présentation du Projet]]
+
+== Présentation du Projet
+
+[[Introduction et Contexte]]
+
+=== Introduction et Contexte
+
+Avec le développement fulgurant des technologies, de nombreux secteurs sont impactés et contraints d'évoluer, y compris le secteur bancaire. Celui-ci connaît une transformation avec la numérisation financière menée par les banques privées, poussant ainsi les banques publiques à adopter des applications mobiles pour offrir une expérience utilisateur ergonomique et aisée.
+
+Ainsi, nous pouvons nous interroger sur l'avenir des banques de détail en Europe.
+
+La banque DailyBank nous a sollicités pour le redéveloppement d'une application de gestion des comptes clients, utilisant des technologies spécifiques à leurs besoins et contraintes, telles que Java et Oracle, afin d'améliorer l'efficacité au sein de leur structure de travail et de remplacer leurs outils devenant progressivement obsolètes. Ce projet vise à restructurer leurs services bancaires pour accroître les performances de l'entreprise et réduire les failles de sécurité ou les cas de panne et à être déployé dans les 100 agences composant leur réseau. L'impact visé pour cette transformation doit permettre à DailyBank de s'aligner aux standards actuels, de le rendre plus compétitif et de mieux satisfaire les besoins utilisateurs.
+
+
+[[Objectifs]]
+
+=== Objectifs
+
+Les objectifs de ce projet sont de réaliser une application moderne qui est fonctionnelle et qualitative afin de permettre aux utilisateurs d'avoir une bonne expérience utilisateur grâce à une interface plus intuitive et sécurisée, autant sur l'aspect fonctionnel que sur l'aspect pratique. Les utilisateurs, ici les guichetiers et chefs d'agence, doivent avoir les fonctionnalités requises par la requête de notre client DailyBank tout en pouvant utiliser facilement et convenablement ces fonctionnalités. Il faut donc réaliser un nouveau logiciel complet et efficace pour DailyBank afin de parfaire le travail de l'entreprise. 
+Parmi les fonctionnalités souhaitées dans l'application, on y trouve la possibilité de créditer et de débiter un compte à travers un virement entre deux comptes différents qui sont reliés au réseau ou par un/une membre de l'agence qui se présente comme guichetier.
+
+
+[[Identification des cas d'utilisation]]
+
+=== Identification des Utilisateurs
+
+L'ensemble des utilisateurs de l'application à réaliser est l'équipe de gestion des agences de la banque, c'est-à-dire les guichetiers et chefs d'agence de l'entreprise.
+
+Les guichetiers sont des utilisateurs avec des droits restreints, c'est-à-dire que ces derniers possèdent seulement des droits vis à vis des clients, des comptes et des opérations. Ils n'ont aucun droit administratif.
+
+Les chefs d'agence sont quant à eux des utilisateurs avec des droits totaux. Ils possèdent donc l'entièreté des droits des guichetiers auxquels s'ajoutent les droits administratifs au sein de l'entreprise.
+
+
+[[Documentation des fonctionnalités de l'Existant]]
+
+DailyBank possède aujourd’hui un logiciel bancaire leur permettant d’exécuter certaines tâches, mais celles-ci commencent à être obsolètes, ou du moins non adaptées aux situations actuelles. En effet, les logiciels bancaires possèdent de nos jours de nombreuses fonctionnalités telles que le crédit, le débit, la création de cartes bancaires virtuelles, les prélèvements automatiques, les virements d’un compte à l’autre, le crédit et débit d’un compte… Ces fonctionnalités sont cependant manquantes pour l’agence cliente, ce qui l’empêche de travailler parfaitement. 
+
+En analysant le logiciel existant de notre client, nous pouvons savoir les fonctionnalités qui ne sont pas à ajouter et sur lesquelles nous pourrons nous appuyer afin de rendre un travail qualitatif et optimisé.
+
+Avec le logiciel actuel, les agences de DailyBank ont déjà un certain nombre des fonctionnalités citées auparavant : 
+
+
+=== Analyse de l'Existant
+
+
+*Guichetier*
+
+
+
+
+
+*Chef d’agence*
+
+
+* Rendre inactif un client : Cela permet au chef d’agence de désactiver le compte d’un client si ce dernier souhaite quitter l’agence à laquelle il appartient. Le compte obtiendra donc des valeurs nulles et n’existera théoriquement plus.
+
+
+image::DiagrammeDeCasUtilisation.png[]
+
+[[Documentation des fonctionnalités à developper]]
+
+=== Analyse des Besoins
+
+
+*Guichetier :*
+
+Contenu de la version initiale : 
+
+* Modification des informations client
+* Création d'un client
+* Consultation d'un compte 
+* Débit d'un compte
+
+A l'issue de la première version :
+
+* Crédit d'un compte : Afin de créditer un compte, il faut vérifier que la donnée entrée par le guichetier est supérieure à 0
+* Création d'un compte : Afin de créer un compte, il faut vérifier que les données entrées par l'utilisateur ne soient ni nulles, ni redondantes notament pour le numéro de compte
+* Possibilié d'effectuer d'un virement de compte à compte : Afin d'effectuer un virement entre deux comptes, il faut vérifier que le montant du virement soit inférieure à la valeur du solde du compte débité, mais que cette même valeur soit supérieure à 0
+* Clôture d'un compte : Afin de clôturer un compte, il faut vérifier que son solde soit égal à 0
+
+A l'issue de la deuxième version :
+
+* Génération d'un relevé mensuel d'un compte en PDF
+* Gestion des prélèvements automatiques : Afin de gérer les prélèvements automatiques, il faut vérifier que le compte débité ait le solde nécessaire au virement automatique. Autrement , il n'a pas lieu
+
+*Chef d'Agence :*
+
+Contenu de la version initiale : 
+
+* Possibilité de rendre inactif un client 
+
+A l'issue de la première version :
+
+* Création d'un employé : Afin de créer un employé, il faut vérifier que les données de l'utilisateur créé ne soient pas nulles, à l'image de son nom et de son prénom notamment
+* Consultation des informations d'un employé
+* Suppression d'un employé
+* Modification des informations d'un employé : En modifiant les informations des clients, il va falloir vérifier que les nouvelles informations ne soient pas nulles
+
+A l'issue de la deuxième version :
+
+* Possibilité d'effectuer un débit exceptionnel : Afin d'effectuer un débit exceptionnel, il faut vérifier que la valeur du débit soit supérieure à 0 et que la valeur du solde soit supérieure à celle du débit
+* Simulation d'un emprunt : Afin de simuler un emprunt, il faut entrer une valeur d'emprunt et un temps pour l'emprunt supérieurs à 0
+* Simulation d'une assurance d'emprunt : Afin de simuler une assurance d'emprunt, il faut entrer une valeur d'assurance d'emprunt et un temps pour cette assurance supérieurs à 0
+
+*Tâches automatiques* 
+
+Lors de la version finale : 
+
+* Génération des relevés mensuels en PDF
+* Exécution des prélèvements automatiques : Afin d'exécuter les prélèvements automatiques, il faut vérifier que le compte débité ait le solde nécessaire au virement automatique. Autrement , il n'a pas lieu
+
+
+[[Documentation des fonctionnalités à developper]]
+
+
+[[Documentation de la version V0]]
+
+== Documentation de la version V0
+
+[[Guichetier]]
+
+=== Guichetier
+
+[[Modifier informations client]]
+
+==== Modifier informations client
+
+image::modifierC.png[]
+
+[[Créer un nouveau client]]
+
+==== Créer un nouveau client
+
+image::creerC.png[]
+
+[[Consulter un compte]]
+
+==== Consulter un compte
+
+image::consulterC.png[]
+
+[[Débiter un compte (BD)]]
+
+==== Débiter un compte (BD)
+
+[TODO]
+
+[[Chef d'agence]]
+
+=== Chef d'agence
+
+[[Rendre inactif un client]]
+
+==== Rendre inactif un client
+
+image::inacG.png[]
+
+[[Conclusion]]
+
+== Conclusion
+En conclusion, ce cahier des charges nous permet d'avoir un aperçu précis du projet de l’application DailyBank. Après avoir analysé le projet déjà existant et des besoins actuels, il paraît évident que l'application doit être améliorée et mise à jour afin de l'adapter aux besoins actuels ainsi que de la rendre plus sécurisée et plus optimisée.

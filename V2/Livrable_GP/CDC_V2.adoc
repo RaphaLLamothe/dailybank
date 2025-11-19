@@ -1,0 +1,180 @@
+= DailyBank v1
+
+
+
+== Table des Matières
+
+* Présentation du Projet
+** Introduction et Contexte
+** Objectifs
+** Identification des Utilisateurs
+** Analyse de l'Existant
+** Analyse des Besoins
+** Livrables
+** Analyse des Contraintes
+*** Contraintes Techniques
+*** Contraintes Organisationnelles
+* Conclusion
+
+== Présentation du Projet
+
+=== Introduction et Contexte
+
+De nos jours, le virtuel est un maître mot du monde qui nous entoure, et cela peut s'observer au travers des réseaux sociaux ou même du nombre grandissant d'applications disponibles sur nos téléphones. Chacune de ces applications permet aux utilisateurs d'accomplir une tâche, certaines importantes, d'autres non.
+
+Dans ce monde en pleine effervescence informatique, chaque entreprise doit innover afin de se démarquer du concurrent et, dans le domaine des applications, cela est d'une importance majeure. En effet, la première utilisation d'une application peut faire abandonner 26% d'une clientèle le premier jour, et 58% de cette même clientèle dans le mois qui suit la première utilisation.
+
+En ayant conscience de ce contexte, les banques actuelles courent à l'application parfaite afin de ne connaître ni souci technologique, ni risque de cyberattaques, ni perte de clientèle. 
+DailyBank nous a donc contacté afin de créer une application JAVA-Oracle pour remplacer certains de ses outils actuellement obsolètes. L'application développée sera déployée dans l'entièreté des agences de la banque.
+
+=== Objectifs
+
+Les objectifs de ce projet sont de réaliser une application fonctionnelle et qualitative afin de permettre aux utilisateurs d'avoir une bonne expérience utilisateur, autant sur l'aspect fonctionnel que sur l'aspect pratique. Les utilisateurs, ici les guichetiers et chefs d'agence, doivent avoir les fonctionnalités requises par la requête de notre client DailyBank tout en pouvant utiliser facilement et convenablement ces fonctionnalités. Il faut donc réaliser un nouveau logiciel complet et efficace pour DailyBank afin de parfaire le travail de l'entreprise.
+
+=== Identification des Utilisateurs
+
+L'ensemble des utilisateurs de l'application à réaliser est l'équipe de gestion des agences de la banque, c'est-à-dire les guichetiers et chefs d'agence de l'entreprise.
+
+Les guichetiers sont des utilisateurs primaires, c'est-à-dire que ces derniers possèdent seulement des droits vis à vis des clients, des comptes et des opérations. Ils n'ont aucun droit administratif.
+
+Les chefs d'agence sont quant à eux des utilisateurs secondaires. Ils possèdent l'entièreté des droits des guichetiers auxquels s'ajoutent les droits administratifs au sein de l'entreprise.
+
+=== Analyse de l'Existant
+
+DailyBank possède aujourd’hui un logiciel bancaire leur permettant d’exécuter certaines tâches, mais celles-ci commencent à être obsolètes, ou du moins non adaptées aux situations actuelles. En effet, les logiciels bancaires possèdent de nos jours de nombreuses fonctionnalités telles que le crédit, le débit, la création de cartes bancaires virtuelles, les prélèvements automatiques, les virements d’un compte à l’autre, le crédit et débit d’un compte… Ces fonctionnalités sont cependant manquantes pour l’agence cliente, ce qui l’empêche de travailler parfaitement. 
+
+En analysant le logiciel existant de notre client, nous pouvons savoir les fonctionnalités qui ne sont pas à ajouter et sur lesquelles nous pourrons nous appuyer afin de rendre un travail qualitatif et optimisé.
+
+Avec le logiciel actuel, les agences de DailyBank ont déjà un certain nombre des fonctionnalités citées auparavant : 
+
+*Guichetier*
+
+* Modifier les informations du client : Cela permet au guichetier de changer l’entièreté des attributs d’un client de son agence, qu'il s'agisse de son nom, son prénom, son adresse ou bien tout le reste. Il faut faire attention à ne pas entrer de valeurs nulles.
+
+* Inscrire un nouveau client : Cela permet au guichetier d’ajouter un client à la liste de clients de son agence. Il faut pour cela fournir l’entièreté des attributs du client, et ne pas entrer de valeurs nulles.
+
+* Consulter un compte : Cela permet au guichetier de connaître l’entièreté des données associées à un compte donné. Il a donc accès aux données du client associées à ce compte, mais aussi et surtout au solde du compte, aux différents débits ayant eu lieu jusqu’ici.
+
+* Débiter un compte : Cela permet au guichetier de débiter de l’argent sur un compte donné. Le compte sélectionné verra donc son solde diminué de la valeur de débit entrée. Il faut que la valeur entrée soit supérieure à 0, autrement le débit ne peut pas être réalisé.
+
+*Chef d’agence*
+
+* Utiliser l’ensemble des fonctionnalités des guichetiers : Cela permet au chef d’agence de modifier les informations du client, d’inscrire un nouveau client, de consulter un compte ou de débiter un compte.
+
+* Rendre inactif un client : Cela permet au chef d’agence de désactiver le compte d’un client si ce dernier souhaite quitter l’agence à laquelle il appartient. Le compte obtiendra donc des valeurs nulles et n’existera théoriquement plus.
+
+Voilà à quoi ressemble le diagramme de classe de l'existant : 
+
+image::diagramme_de_classe.PNG[]
+
+=== Analyse des Besoins
+
+Les besoins du client sont répartis de la sorte :
+
+*Guichetier :*
+
+Contenu de la version initiale : 
+
+* Modification des informations client
+* Création d'un client
+* Consultation d'un compte 
+* Débit d'un compte
+
+A l'issue de la première version :
+
+* Crédit d'un compte : Afin de créditer un compte, il faut vérifier que la donnée entrée par le guichetier est supérieure à 0
+* Création d'un compte : Afin de créer un compte, il faut vérifier que les données entrées par l'utilisateur ne soient ni nulles, ni redondantes notament pour le numéro de compte
+* Possibilié d'effectuer d'un virement de compte à compte : Afin d'effectuer un virement entre deux comptes, il faut vérifier que le montant du virement soit inférieure à la valeur du solde du compte débité, mais que cette même valeur soit supérieure à 0
+* Clôture d'un compte : Afin de clôturer un compte, il faut vérifier que son solde soit égal à 0
+
+A l'issue de la deuxième version :
+
+* Génération d'un relevé mensuel d'un compte en PDF
+* Gestion des prélèvements automatiques : Afin de gérer les prélèvements automatiques, il faut vérifier que le compte débité ait le solde nécessaire au virement automatique. Autrement , il n'a pas lieu
+
+*Chef d'Agence :*
+
+Contenu de la version initiale : 
+
+* Possibilité de rendre inactif un client 
+
+A l'issue de la première version :
+
+* Création d'un employé : Afin de créer un employé, il faut vérifier que les données de l'utilisateur créé ne soient pas nulles, à l'image de son nom et de son prénom notamment
+* Consultation des informations d'un employé
+* Suppression d'un employé
+* Modification des informations d'un employé : En modifiant les informations des clients, il va falloir vérifier que les nouvelles informations ne soient pas nulles
+
+A l'issue de la deuxième version :
+
+* Possibilité d'effectuer un débit exceptionnel : Afin d'effectuer un débit exceptionnel, il faut vérifier que la valeur du débit soit supérieure à 0 et que la valeur du solde soit supérieure à celle du débit
+* Simulation d'un emprunt : Afin de simuler un emprunt, il faut entrer une valeur d'emprunt et un temps pour l'emprunt supérieurs à 0
+* Simulation d'une assurance d'emprunt : Afin de simuler une assurance d'emprunt, il faut entrer une valeur d'assurance d'emprunt et un temps pour cette assurance supérieurs à 0
+
+*Tâches automatiques* 
+
+Lors de la version finale : 
+
+* Génération des relevés mensuels en PDF
+* Exécution des prélèvements automatiques : Afin d'exécuter les prélèvements automatiques, il faut vérifier que le compte débité ait le solde nécessaire au virement automatique. Autrement , il n'a pas lieu
+
+=== Livrables
+
+Les livrables de la version v1 du la SAE sont : 
+
+* Pour la partie Gestion de projet :
+
+** Un GANTT de la planification des taches lors du projet
+
+** Un CDCU (Cahier Des Charges Utilisateurs)
+
+** Une Documentation Utilisateur
+
+** Un chiffrage du projet
+
+Pour la partie Developpement :
+
+** Le logiciel souhaité par l'entreprise
+
+** Une Documentation Technique
+
+** Un Cahier de Recette (Tests)
+
+=== Analyse des contraintes
+
+==== Contraintes Techniques
+
+===== Langages de programmation
+* Le langage de programmation que l'on utilisera pour le côté développement est Java.
+
+===== Base de données
+* On utilisera une base de données Oracle afin de stocker les données des comptes clients.
+
+===== Sécurité
+* On mettra en œuvre des mesures de sécurité afin de protéger les données des clients
+
+===== Performances
+* On optimisera la performance de notre application afin de garantir que les utilisateurs puissent accéder rapidement à leurs comptes et effectuer des opérations.
+
+===== Tests
+* On fera des tests afin de vérifier et d'avoir une idée détaillée de la sécurité, des performances, de la fiabilité et de la qualité des applications.
+
+
+==== Contraintes Organisationnelles
+
+===== Organisation du travail
+* Tous les rendus doivent être réalisés sur GitHub à l'exception du dernier qui sera réalisé sur Webetud.
+
+===== Organisation de la communication
+* Notre principal outil de communication est Instagram
+
+===== Organisation d'outils collaboratifs
+* Notre principal outil pour travailler sur des documents collaboratifs en temps réel, prendre des notes, partager des fichiers, est notre répertoire Google Drive
+
+===== Organisation du temps
+* Tous les délais doivent être respectés.
+* Notre planification se fait selon notre diagramme de GANTT.
+* Livrable v1 sera remis le 03/05/2024
+
+== Conclusion
+En conclusion, ce cahier des charges nous permet d'avoir un aperçu précis du projet de l’application DailyBank. Après avoir analysé le projet déjà existant et des besoins actuels, il apparaît évident que l'application doit être améliorée et mise à jour afin de l'adapter aux besoins actuels ainsi que de la rendre plus sécurisée et plus optimisée.

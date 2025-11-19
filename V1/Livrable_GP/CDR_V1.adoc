@@ -1,0 +1,317 @@
+= Cahier De Recette - DailyBankApp
+:toc:
+:toc-title: Sommaire
+
+:Entreprise: DailyBank
+:Equipe: 1A2
+
+Créé par : Raphaël Lamothe, Aidan Cristini, Mete Yalcin, Nicolas Ho
+
+Créé pour :  DailyBank
+
+ 
+
+
+
+== I. Introduction
+=== 1. Objet :
+[.text-justify]
+Ce document a été produit dans le cadre d'un projet d'élaboration d'une application bancaire pour DailyBank.
+
+
+== II. Pre-Requis :
+[.text-justify]
+L'exécution des tests spécifiés au chapitre suivant requiert :
+
+* Une base de données installée (référence document technique).
+* L'environnement de test tel que spécifié dans la partie "Environnement de test" de ce document.
+* Les fiches de tests. *À vérifier*
+
+
+=== 1. Éléments à tester :
+[.text-justify]
+Les éléments testés concernent les Use-Cases spécifiés dans la *documentation technique*.
+
+
+=== 2. Environnement de test :
+[.text-justify]
+Ordinateur sous Windows ou OS équivalent.
+
+
+
+== III. Cas de test :
+=== 1. Fonctionnalités des guichetiers :
+==== 1.1 Gestion des clients :
+
+|====
+
+>|Cas de test 4+|Test-01-01-01
+>|Titre 4+|Création d'un nouveau client
+>|Objectif 4+| Vérifier qu'il est possible de créer un nouveau client
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_G_C.1 ^|Cliquer sur le bouton "Nouveau client". ^|La fenêtre de création des clients s'ouvre. ^| aucune ^|OK
+^|All_G_C.2 ^|Compléter les champs spécifiés et valider. ^|Un nouveau client est créé. ^|aucune ^|OK
+
+
+5+|
+|====
+
+
+|====
+
+>|Cas de test 4+|Test-01-01-02
+>|Titre 4+|Modification d'un client
+>|Objectif 4+| Vérifier qu'il est possible de modifier un client
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_G_C.3 ^|Cliquer sur le bouton "Modifier client". ^|La fenêtre de modification des données du clients s'ouvre. ^|Le client est sélectionné ^|OK
+^|All_G_C.4 ^|Modifier les champs souhaités et confirmer. ^|Retour sur les informations du client. Le client est modifié. ^|La fenêtre modifier client est active ^|OK
+^|All_G_C.5 ^|Modifier les champs souhaités et annuler. ^|Retour sur les informations du client. Le client est inchangé. ^|La fenêtre modifier client est active ^|OK
+
+|====
+
+
+==== 1.2 Gestion des comptes bancaires :
+
+
+|====
+
+>|Cas de test 4+|Test-01-02-01
+>|Titre 4+|Consultation d'un compte
+>|Objectif 4+| Vérifier qu'il est possible de consulter un compte
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_G_CB.1 ^|Cliquer sur le bouton "Comptes client". ^|La page des comptes du client s’affiche. ^|Un client actif est sélectionné ^|OK
+^|All_G_CB.2 ^|Sélectionner le bouton "Voir opérations". ^|La page des opérations du compte s’affiche. ^|Un compte actif est sélectionné ^|OK
+...
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-01-02-02
+>|Titre 4+|Création d'un compte bancaire
+>|Objectif 4+| Vérifier qu'il est possible de créer un compte
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_CRCB.1 ^|Cliquer sur le bouton "Nouveau Compte". ^|La page permettant de créer un compte s'affiche. ^|La page des comptes d'un client est affichée. ^|OK
+^|All_CRCB.2 ^|Cliquer sur le bouton "Ajouter". ^|Un compte est ajouté dans la liste des comptes du client. ^|Être dans la page de création d'un compte, et avoir entré des valeurs dans chaque champ. ^|OK
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-01-02-03
+>|Titre 4+|Clôture d'un compte bancaire
+>|Objectif 4+| Vérifier qu'il est possible de clôturer un compte
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_G_CLCB.1 ^|Cliquer sur le bouton "Supprimer compte". ^|L'état du compte (colonne "est_cloture") est mis à "O". ^|Avoir sélectionné un compte. ^|OK
+
+|====
+
+==== 1.3 Gestion des opérations :
+
+|====
+
+>|Cas de test 4+|Test-01-03-01
+>|Titre 4+|Débiter un compte
+>|Objectif 4+| Vérifier qu'il est possible de débiter un compte
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_G_COP.1 ^|Cliquer sur le bouton "Enregistrer Débit". ^|La page des débit du compte s’affiche. ^| Un compte actif est sélectionné ^|OK
+^|All_G_COP.2  ^|Rentrer un montant 50 dans le champ "Montant". ^|Le nouveau solde est +50euros. On a créé une nouvelle opération dans la liste des opérations avec le bon montant et la bonne date ^| Le compte sélectionné a un solde de +100 euros, la solde du compte moins le montant à débiter doit être inférieur au plafond ^|OK
+^|All_G_COP.3  ^|Rentrer un montant 150 dans le champ "Montant". ^|Le nouveau solde est -50 euros. On a créé une nouvelle opération dans la liste des opérations avec le bon montant et la bonne date ^| Le compte sélectionné a un solde de +100 euros, le découvert
+autorisé est de -100 euros, la solde du compte moins le montant à débiter doit être inférieur au plafond ^|OK
+^|All_G_COP.4  ^|Rentrer un montant 250 dans le champ "Montant". ^|Blocage ! + pop-up, le compte n'est pas débité du montant et un message d'erreur s'affiche ^| Le compte sélectionné a un solde de +100 euros, le découvert autorisé est de -100 euros, la solde du compte moins le montant à débiter doit être inférieur au plafond ^|OK
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-01-03-02
+>|Titre 4+|Créditer un compte
+>|Objectif 4+| Vérifier qu'il est possible de créditer un compte
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_G_CC.1 ^|Cliquer sur le bouton "Enregistrer Crédit". ^|La fenêtre d'enregistrement d'une opération (crédit) s'ouvre. ^| Être dans la fenêtre de consultation des comptes d'un client et un compte actif est sélectionné ^|OK
+^|All_G_CC.2 ^|Choisir son mode de crédit, entrer le montant du crédit et cliquer sur le bouton "Effectuer crédit". ^|Le compte est crédité du montant. ^|Le montant doit être supérieur à 0 ^|OK
+
+|====
+
+|====
+
+ 
+>|Cas de test 4+|Test-01-03-03
+>|Titre 4+|Faire un virement compte à compte
+>|Objectif 4+| Vérifier qu'il est possible de faire un virement compte à compte
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_VCAC.1 ^|Cliquer sur le bouton "Faire un virement". ^|La page de virement compte à compte s’affiche. ^| Se trouver dans un compte de client actif. ^|OK
+^|All_VCAC.2  ^|Rentrer un montant 250 dans le champ "Montant" et l'ID 82 dans le champ "ID Compte Cible". ^|Le nouveau solde du compte source est le solde précédent - 250 et le nouveau solde du compte cible est le solde précédent + 250. On a créé une nouvelle opération dans la liste des opérations avec le bon montant et la bonne date ^| Le compte sélectionné a un solde de +100 euros, le découvert autorisé est de -100 euros, le compte cible est un compte actif qui existe et l'ID source est 81.
+ ^|OK
+^|All_VCAC.3  ^|Rentrer un montant 5000 dans le champ "Montant" et l'ID 81 dans le champ "ID Compte Cible". ^|Blocage ! le virement ne s'effectue pas et on focus sur le compte cible ^| Le compte sélectionné a un solde de +5000 euros, l'ID source et cible sont 81.
+ ^|OK
+^|All_VCAC.4  ^|Rentrer un montant 5000 dans le champ "Montant" et l'ID 82 dans le champ "ID Compte Cible". ^|Blocage ! le virement ne s'effectue pas et on focus sur le montant ^| Le compte sélectionné a un solde de +100 euros, le découvert autorisé est de -100 euros, le compte cible est un compte actif qui existe et l'ID source est 81.
+ ^|OK
+^|All_VCAC.5  ^|Rentrer un montant 5000 dans le champ "Montant" et l'ID 99999999 dans le champ "ID Compte Cible". ^|Blocage ! le virement ne s'effectue pas et on focus sur le compte cible ^| Le compte sélectionné a un solde de +5000 euros, le découvert autorisé est de -100 euros le compte cible est un compte actif qui n'existe pas et l'ID source est 81.
+ ^|OK
+
+|====
+
+=== 2. Fonctionnalités des chefs d'agence :
+[.text-justify]
+Les chefs d'agence ont accès aux mêmes fonctionnalités que les guichetiers, ainsi que d'autres qui leur sont réservées.
+
+==== 2.1 Gestion des clients :
+
+|====
+
+>|Cas de test 4+|Test-02-01-01
+>|Titre 4+|Rendre inactif un client
+>|Objectif 4+| Vérifier qu'il est possible de rendre un client inactif
+
+5+|
+
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|C_G_C.1    ^|Sélectionner le bouton "Inactif" et confirmer. ^|...  ^|Un client actif est sélectionné ... ^| ...
+
+5+|
+
+5+|Commentaire : REVOIR AVEC
+ *clôturés*.|
+
+|====
+
+==== 2.2 Gérer les employés (CRUD) :
+Les chefs d'agence peuvent accéder à une partie gestion 'Employés' pour pouvoir gérer les employés qui travaillent dans leur agence.
+
+===== CREATE - Ajouter un employé :
+|====
+
+>|Cas de test 4+|Test-02-02-01
+>|Titre 4+|Création d'un nouveau employé
+>|Objectif 4+| Vérifier qu'il est possible de créer un nouveau employé
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_CE.1 ^|Cliquer sur le bouton "Rechercher". ^|La liste d'employés s'affiche ^|aucune ^|OK
+^|All_CE.2 ^|Cliquer sur le bouton "Nouveau employé". ^| Une fenêtre pour ajouter un nouveau employé s'affiche ^|Cliquer sur le bouton "Rechercher". ^|OK
+^|All_CE.3 ^|Saisir les informations du nouveau employé. ^|   ^|aucune ^|OK
+^|All_CE.4 ^|Cliquer sur le bouton "Ajouter". ^| Un nouveau employé est ajouté dans la liste ^|Respecter les champs obligatoires ^|OK
+
+|====
+
+===== READ - Recherche un ou plusieurs employés avec des critères de recherche :
+
+|====
+
+>|Cas de test 4+|Test-02-02-02
+>|Titre 4+|Rechercher avec un nom
+>|Objectif 4+| Vérifier que la recherche avec un nom fonctionne
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_RE.1.1 ^|Saisir un nom ^|La liste d'employés qui possède ce nom s'affiche ^|aucune ^|OK
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-02-02-03
+>|Titre 4+|Rechercher avec un prénom
+>|Objectif 4+| Vérifier que la recherche avec un prénom fonctionne
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_RE.1.2 ^|Saisir un prénom ^|La liste d'employés qui possède ce prénom s'affiche ^|aucune ^|OK
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-02-02-04
+>|Titre 4+|Rechercher avec un IDEmploye
+>|Objectif 4+| Vérifier que la recherche avec un IDEmploye 
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_RE.1.3 ^|Saisir un IDEmploye ^|Affiche l'employé qui possède ce IDEmploye ^|aucune ^|OK
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-02-02-05
+>|Titre 4+|Rechercher avec tous les critères de recherche
+>|Objectif 4+| Vérifier que la recherche avec tous les critères de recherche
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_RE.1.4 ^|Saisir tous les champs de recherche ^|Affiche l'employé qui possède ce IDEmploye ^|aucune ^|OK
+
+|====
+
+===== UPDATE - Modifier les informations d'un employé :
+
+|====
+
+>|Cas de test 4+|Test-02-02-06
+>|Titre 4+| Changer le nom, prénom et le rôle d'un employé
+>|Objectif 4+| Vérifier que ces modifications sont pris en compte
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_UE.1.1 ^|Cliquer sur le bouton "Modifier employé" ^| ^| aucune ^|OK
+^|All_UE.2.1 ^|Saisir un nouveau nom ^| ^| aucune ^|OK
+^|All_UE.3.1 ^|Saisir un nouveau prénom ^| ^|aucune ^|OK
+^|All_UE.4.1 ^|Saisir un nouveau rôle ^| ^|aucune ^|OK
+^|All_UE.5.1 ^|Cliquer sur le bouton "Ajouter"  ^| Les modifications sont pris en compte ^| aucune ^|OK
+
+|====
+
+|====
+
+>|Cas de test 4+|Test-02-02-07
+>|Titre 4+| Changer le login et le mot de passe
+>|Objectif 4+| Vérifier que ces modifications sont pris en compte
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_UE.1.2 ^|Cliquer sur le bouton "Modifier employé" ^| ^| aucune ^|OK
+^|All_UE.2.2 ^|Saisir un nouveau login ^| ^| aucune ^|OK
+^|All_UE.3.2 ^|Saisir un nouveau mot de passe ^| ^|aucune ^|OK
+^|All_UE.4.2 ^|Cliquer sur le bouton "Ajouter"  ^| Les modifications sont pris en compte ^| aucune ^|OK
+^|All_UE.5.2 ^|Se déconnecter pour se connecter avec le nouveau login et mot de passe ^|  ^| aucune ^|OK
+
+|====
+
+===== DELETE - Supprimer un employé :
+
+|====
+
+>|Cas de test 4+|Test-02-02-08
+>|Titre 4+|Suppression d'un employé
+>|Objectif 4+| Vérifier qu'il est possible de supprimer un employé
+
+5+|
+^|ID ^|Action ^|Comportement attendu ^|Pré-conditions ^|Résultat
+^|All_DE.1 ^|Cliquer sur le bouton "Rechercher". ^|La liste d'employés s'affiche ^|aucune ^|OK
+^|All_DE.2 ^|Cliquer sur le bouton "Désactiver employé". ^| Suppression pris en compte ^|Cliquer sur le bouton "Rechercher". ^|OK
+
+|====
