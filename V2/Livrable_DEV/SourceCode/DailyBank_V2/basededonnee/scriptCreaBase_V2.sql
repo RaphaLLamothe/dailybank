@@ -719,5 +719,3 @@ SELECT * FROM Operation WHERE TO_CHAR(dateOp, 'DD/MM/YY') = TO_CHAR(SYSDATE, 'DD
 SELECT * FROM CompteCourant WHERE idNumCompte = 1;
 
 COMMIT;
-
-
